@@ -39,6 +39,7 @@ public class BST {
 		}
 		return false;
 	}
+	}
 	public static void main(String[] args) {
 		
 		BST tree = new BST();

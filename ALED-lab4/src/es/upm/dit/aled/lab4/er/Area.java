@@ -99,6 +99,7 @@ public class Area {
 		return Objects.equals(name, other.name);
 	}
 
+	
 	@Override
 	public String toString() {
 		return name;
