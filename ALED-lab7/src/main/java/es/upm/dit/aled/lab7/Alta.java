@@ -15,7 +15,7 @@ import jakarta.servlet.http.*;
 /**
  * Servlet implementation class Alta
  */
-@WebServlet("/pepito")
+@WebServlet("/alta")
 public class Alta extends HttpServlet {
 
     @Override
@@ -47,5 +47,34 @@ public class Alta extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//TODO
+		//Recuperar parámetros 
+		String nombre = request.getParameter("nombre");
+		String apellidos = request.getParameter("apellidos");
+		String dni = request.getParameter("dni");
+		
+		//Leer la plantilla HTML
+	    InputStream file = getServletContext().getResourceAsStream("/alta.html");
+		InputStreamReader reader1 = new InputStreamReader(file);
+		BufferedReader html = new BufferedReader(reader1);
+		String pagina = "", linea;
+		while((linea = html.readLine()) != null)
+			pagina += linea;
+
+		//Rellenar el mensaje
+		PacienteRepository repo = (PacienteRepository) getServletContext().getAttribute("repo");
+		if(repo.findByDni(dni) != null)
+			pagina = pagina.replace("<h2></h2>", "<h2>El paciente con DNI "+dni+" ya existe</h2>");
+		else {	
+			Paciente p = new Paciente(nombre, apellidos, dni);
+			repo.addPaciente(p);
+			pagina = pagina.replace("<h2></h2>", "<h2>El paciente se ha dado de alta</h2>");
+		}
+
+		//Enviar la respuesta
+		response.setContentType("text/html");
+		PrintWriter out = response.getWriter();
+		out.println(pagina);
+		out.close();
+				
 	}
 }
